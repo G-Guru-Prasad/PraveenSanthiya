@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Praveen 💙 Santhiya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Trebuchet MS', system-ui, sans-serif;
+    overflow: hidden;
+
+    /* 🎨 Gradient-only background */
+    background: linear-gradient(135deg, #667eea, #764ba2);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .game-card {
+    background: linear-gradient(135deg, #1f2933, #111827);
+    color: #fff;
+    width: 92%;
+    max-width: 420px;
+    padding: 26px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+    animation: dropIn 0.6s ease;
+  }
+
+  @keyframes dropIn {
+    from { transform: translateY(-40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  h1 {
+    font-size: 26px;
+    margin-bottom: 6px;
+  }
+
+  h2 {
+    font-size: 17px;
+    font-weight: 500;
+    opacity: 0.85;
+    margin: 0;
+  }
+
+  .question {
+    margin: 22px 0;
+    font-size: 18px;
+  }
+
+  .arena {
+    position: relative;
+    height: 150px;
+    margin-top: 20px;
+  }
+
+  button {
+    position: absolute;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+
+  #yesBtn {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #111;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 10px 20px rgba(34,197,94,0.45);
+  }
+
+  #yesBtn:active {
+    transform: translateX(-50%) scale(0.95);
+  }
+
+  #noBtn {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .taunt {
+    margin-top: 14px;
+    min-height: 22px;
+    font-size: 15px;
+    color: #facc15;
+    font-weight: 500;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .win {
+    background: linear-gradient(135deg, #06b6d4, #22d3ee);
+    color: #111;
+  }
+
+  .confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .piece {
+    position: absolute;
+    animation: fall 3.5s linear forwards;
+    font-size: 22px;
+  }
+
+  @keyframes fall {
+    from {
+      transform: translateY(-10vh) rotate(0deg);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="game-card" id="card">
+  <h1>Santhiya 💖</h1>
+  <h2>Challenge from Praveen</h2>
+
+  <div class="question">
+    Will you be my Valentine? 😎💙
+  </div>
+
+  <div class="arena">
+    <button id="yesBtn">YES 😍</button>
+    <button id="noBtn">NO 😑</button>
+  </div>
+
+  <div class="taunt" id="taunt"></div>
+</div>
+
+<div class="game-card win hidden" id="winCard">
+  <h1>MISSION SUCCESS 🎉</h1>
+  <p>
+    Correct choice detected 😏<br><br>
+    Praveen & Santhiya are officially in Valentine Mode 💙💖<br><br>
+    Rewards unlocked: Love, food dates & endless fun 🍕😎
+  </p>
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const taunt = document.getElementById("taunt");
+  const card = document.getElementById("card");
+  const winCard = document.getElementById("winCard");
+  const confetti = document.getElementById("confetti");
+
+  const taunts = [
+    "Bold of you to think NO works 😌",
+    "Wrong answer ❌ Try again",
+    "System error: NO not supported 🤖",
+    "Nice try… almost funny 😏",
+    "That button is a lie 😂",
+    "Praveen removed NO permanently 🚫",
+    "Please select the correct option 😈"
+  ];
+
+  function dodgeNo() {
+    const x = Math.random() * 240 - 120;
+    const y = Math.random() * 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    taunt.textContent = taunts[Math.floor(Math.random() * taunts.length)];
+  }
+
+  noBtn.addEventListener("mouseenter", dodgeNo);
+  noBtn.addEventListener("click", dodgeNo);
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    dodgeNo();
+  });
+
+  yesBtn.addEventListener("click", () => {
+    card.classList.add("hidden");
+    winCard.classList.remove("hidden");
+    celebrate();
+  });
+
+  function celebrate() {
+    setInterval(() => {
+      const piece = document.createElement("div");
+      piece.className = "piece";
+      piece.innerHTML = ["💙","💖","🎉","✨","😍"][Math.floor(Math.random()*5)];
+      piece.style.left = Math.random() * 100 + "vw";
+      confetti.appendChild(piece);
+      setTimeout(() => piece.remove(), 3500);
+    }, 150);
+  }
+</script>
+
+</body>
+</html>
